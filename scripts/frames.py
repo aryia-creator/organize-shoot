@@ -218,7 +218,7 @@ def main():
     a = argparse.ArgumentParser()
     a.add_argument("source"); a.add_argument("out")
     a.add_argument("--start", type=float); a.add_argument("--end", type=float); a.add_argument("--fps", type=float)
-    a.add_argument("--skip", action="append", default=[], help="a folder of earlier copies to leave out. Can be used more than once.")
+    a.add_argument("--skip", action="append", default=[], help="a folder that is already sorted, to leave out. Can be used more than once.")
     a = a.parse_args()
     FFMPEG = ffmpeg()
     try: FONT = ImageFont.load_default(size=22)

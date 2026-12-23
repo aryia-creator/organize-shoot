@@ -6,7 +6,7 @@ for stream in (sys.stdout, sys.stderr):
     if hasattr(stream, "reconfigure"): stream.reconfigure(encoding="utf-8", errors="replace")
 
 HOME = Path.home() / ".organize-shoot"
-HALF = " (not finished)"  # copies wait in "Media (not finished)" until every one of them matches
+HALF = " (not finished)"  # older versions made copies in "Media (not finished)"
 JUNK = {"thumbs.db", "desktop.ini", "$recycle.bin", "system volume information", ".ds_store", ".localized", ".spotlight-v100", ".trashes", ".trash",
         ".fseventsd", ".temporaryitems", ".documentrevisions-v100", ".apdisk", ".volumeicon.icns", ".dropbox", ".dropbox.cache", ".dropbox.attr", ".tmp.drivedownload", ".tmp.driveupload"}
 

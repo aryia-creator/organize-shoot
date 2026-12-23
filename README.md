@@ -2,7 +2,7 @@
 
 A free Claude Code skill that turns one messy shoot folder into five clean ones.
 
-Claude looks at pictures from every clip, works out what each one shows, then sorts and names copies of your files. Your originals stay where they are.
+Claude looks at pictures from every clip, works out what each one shows, then sorts and renames your files. It asks before it moves anything, and it can put everything back.
 
 ## Install it
 
@@ -31,8 +31,10 @@ The first time, Claude asks to download a few free tools. Say yes. It takes abou
 
 1. **It watches every clip it can open.** It pulls pictures from start to finish and looks at all of them. It tells you about any file it could not open.
 2. **It shows you a plan.** If it is not sure about a file, it asks.
-3. **You say yes.** Nothing is copied before that.
-4. **It copies your files** into a new `Media` folder and checks every copy against its original.
+3. **It asks: "We're about to make changes. Do you approve?"** Nothing moves before you say yes.
+4. **It moves your files** into a new `Media` folder. No copies, so it is fast and takes no extra space.
+
+Changed your mind? Say "put everything back". Every file goes back to its old place with its old name.
 
 ```
 Media/
@@ -49,14 +51,15 @@ Now bring those five folders into Premiere. Each one becomes a bin.
 ## Good to know
 
 - **Start with a small shoot.** Long shoots take longer and use more of your Claude plan.
-- **You need free space.** It makes copies, so a 100 GB shoot needs about 100 GB free.
+- **These are your real files, not copies.** Have a backup, like you should for any shoot.
+- **Already editing with this footage?** Your old project will say the clips are offline after the move. You would have to link them again, or put everything back.
 - **Run it on your own computer.** Pick Local in the Claude desktop app, not a cloud session. The cloud cannot see your folders.
 - **It cannot hear.** Names come from what Claude sees, not from what people say.
 - **It needs free tools,** Python and FFmpeg. If one is missing, Claude asks before it installs anything.
 - **Raw camera files** (BRAW, R3D) are not opened. Claude lists them and asks you where they go.
 - **It can stop and carry on.** If your computer goes to sleep, type `/organize-shoot` with the same folder again. It finds its notes and carries on.
-- **Keep your originals** until the project is done and backed up.
-- **Google Drive, Dropbox or LucidLink?** Use the folder on your computer, make it available offline first, and pause syncing while it copies. Nothing else should change the folder during the copy. The final check cannot see changes made after it. Not sure? Ask Claude to check the copies again.
+- **Finder, File Explorer or an SSD?** Just use the folder.
+- **Google Drive, Dropbox or LucidLink?** Use its folder on your computer, and make it available offline first so Claude can watch the clips. The app then moves the files online too. If the folder is shared, the files move for everyone.
 
 ## If the install does not work
 
@@ -73,4 +76,4 @@ Put this whole repo in the user's personal skills folder, so that this file exis
 - Mac: `~/.claude/skills/organize-shoot/SKILL.md`
 - Windows: `%USERPROFILE%\.claude\skills\organize-shoot\SKILL.md`
 
-Use `git clone`. If git is missing, download `https://github.com/aryia-creator/organize-shoot/archive/refs/heads/main.zip`, unzip it, and rename `organize-shoot-main` to `organize-shoot`. Do not copy only `SKILL.md`: the `scripts` folder must be there too. If an older copy is already there, update it. If the user changed files in it, ask first. Check that `scripts` holds five files: `common.py`, `setup.py`, `frames.py`, `copy_files.py` and `shot_list.py`. Do not run the skill yet. Then tell the user to start a new chat and type `/organize-shoot` with their folder path.
+Use `git clone`. If git is missing, download `https://github.com/aryia-creator/organize-shoot/archive/refs/heads/main.zip`, unzip it, and rename `organize-shoot-main` to `organize-shoot`. Do not copy only `SKILL.md`: the `scripts` folder must be there too. If an older copy is already there, update it. If the user changed files in it, ask first. Remove an old `scripts/copy_files.py` if it is still there: this version moves files and does not make copies. Check that `scripts` holds five files: `common.py`, `setup.py`, `frames.py`, `move_files.py` and `shot_list.py`. Do not run the skill yet. Then tell the user to start a new chat and type `/organize-shoot` with their folder path.
