@@ -92,6 +92,7 @@ def go(files, root, word):
     """Move every file from its first place to its second. Files that are already there are only checked."""
     bad = []
     for n, (a, b, want) in enumerate(files, 1):
+        if not root.is_dir(): sys.exit(f"STOP\nThe drive went away after {n - 1} of {len(files)} files. Connect it again, then run this again{' with --undo' if word == 'put back' else ' with --move --resume'}.")
         why, here, there = None, size(a), size(b)
         if os.path.lexists(a) and os.path.lexists(b): why = "there is a file in the old place and in the new place. Ask the owner"
         elif here is None and there is None: why = "this file is gone from both places. Ask the owner"
@@ -102,7 +103,6 @@ def go(files, root, word):
                 if size(b) != want or os.path.lexists(a): why = "this file moved, but its size is not the same as in the plan. Ask the owner"
             except OSError as e:
                 why = "this folder is on another drive, so it cannot be moved without a copy. Leave it out" if e.errno == errno.EXDEV else f"it could not be moved ({e.strerror}). Close any app that uses it"
-                if not root.is_dir(): sys.exit(f"STOP\nThe drive went away after {n - 1} of {len(files)} files. Connect it again, then run this again.")
         if why: bad.append(f"{a.relative_to(root)}: {why}")
         print(f"{n} of {len(files)}", f"PROBLEM, {why}:" if why else f"{word}:", b.relative_to(root), flush=True)
     return bad
@@ -168,7 +168,7 @@ def main():
     if left: problems.append(f"Every file needs a row. Files that stay where they are get the folder {LEAVE} and no new name.")
     if not jobs and not problems: print("Plan is OK. There is nothing to move: every file stays where it is."); return
     if os.path.lexists(log): problems.append("this move was already started. Use --move --resume to carry on, or --undo to put the files back")
-    elif os.path.lexists(media): problems.append(f"a {a.folder} folder is already there, ask the owner")
+    elif os.path.lexists(media) and (not media.is_dir() or any(list_files(media))): problems.append(f"a {a.folder} folder is already there, ask the owner")
     if os.path.lexists(root / (a.folder + HALF)): problems.append(f"{a.folder + HALF} is there from an older version of this skill that made copies. Ask the owner to move it out of the shoot folder")
     if os.path.lexists(shot_list): problems.append(f"{shot_list.name} is already there, ask the owner to move or rename it")
     try: os.rmdir(tempfile.mkdtemp(dir=root, prefix=".organize-shoot-test-"))
