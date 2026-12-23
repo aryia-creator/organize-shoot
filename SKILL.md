@@ -34,7 +34,7 @@ Talk to the owner in short, plain words. They may not know what FFmpeg or Python
    - over 10 minutes: every 10 seconds
 2. Open EVERY sheet with the Read tool, two at a time. Never skip sheets because a clip looks the same.
 3. After each pair, add to `<work folder>/notes.md`: clip, time range, what happens. Tick off the sheets. On a restart, carry on from the notes.
-4. Fast or unclear moment? Look again at 4 frames a second:
+4. Look again at 4 frames a second, before you plan, wherever most frames show a new shot, or something is unclear. Finished edits usually need this. Do it in short parts, up to 30 seconds each:
    `python3 "${CLAUDE_SKILL_DIR}/scripts/frames.py" "<clip>" "<work folder>/closer" --start 4 --end 8 --fps 4`
 5. Open every photo too.
 6. You cannot hear audio. Compare each sound file's length with the clips (`ffprobe`). A close match is only a guess, so say so in the plan and ask the owner.
@@ -60,15 +60,15 @@ It copies nothing. `STOP` means fix the plan first. It checks for missing files 
 Show the owner the plan, the space, and the questions. **Stop and wait for a yes.**
 
 ## 4. Copy
-After the yes, run the same command with `--copy`. It refuses to replace any file and checks every copy against its original. Report any file that does not match. If it stops halfway, tell the owner what was copied and ask. Do not delete anything.
+After the yes, run the same command with `--copy`. It refuses to replace any file and checks every copy against its original. Report any file that does not match. If it stops halfway, do not delete anything. Tell the owner what was copied, and offer a fresh full copy with `--folder "Media 2"`.
 
 ## 5. Shot List
-Write `<work folder>/shots.csv` from your notes, with columns `new_name,folder,original,start,end,what_happens`. One row per moment, in time order. Write times as `HH:MM:SS`, from the start of the clip. For photos leave the times empty. Every copied file needs at least one row. Then run
+Write `<work folder>/shots.csv` from your notes, with columns `new_name,folder,original,start,end,what_happens`. One row per moment, in time order. `original` is the path inside the shoot folder, such as `Card 2/C0047.MP4`. Write times as `HH:MM:SS`, from the start of the clip, in whole seconds. For photos leave the times empty. For sound files use one row for the full length. A part that loops needs only one row. Every copied file needs at least one row. Then run
 `python3 "${CLAUDE_SKILL_DIR}/scripts/shot_list.py" "<shoot folder>" "<work folder>/shots.csv"`
-It saves `Shot List.xlsx` in the shoot folder, next to `Media` (`Shot List.csv` if openpyxl is missing). It never replaces a list that is already there: ask the owner.
+It saves `Shot List.xlsx` in the shoot folder, next to `Media` (`Shot List.csv` if openpyxl is missing). It never replaces a list that is already there. Ask the owner to move or rename the old one first.
 
 ## 6. Hand it over
 Tell the owner, in a few short lines:
 - what was copied, and that every copy matches its original
-- where the Shot List is, and that its times are only as close as the frame gap
+- where the Shot List is, and how close its times are, in seconds (such as "within 2 seconds")
 - the next step: in Premiere, choose File > Import, pick the five folders inside `Media`, and click Import Folder. Each folder comes in as a bin. An empty folder can be skipped.
